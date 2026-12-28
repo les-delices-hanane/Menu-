@@ -1238,8 +1238,19 @@
   }
 
   @keyframes promoScrollRtl {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(50% - 10px)); }
+  }
+
+  /* FR ticker: natural LTR reading order, real gap between the brand name and the sentence parts,
+     and a leftward scroll (the natural direction for French text) */
+  html[data-lang="fr"] .promo-ticker-viewport { direction: ltr; }
+  html[data-lang="fr"] .promo-ticker-track { direction: ltr; animation-name: promoScrollLtr; }
+  html[data-lang="fr"] .promo-ticker-item { direction: ltr; }
+  html[data-lang="fr"] .promo-ticker-item .ldh-i18n-fr { padding: 0 4px; }
+  @keyframes promoScrollLtr {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% + 10px)); }
   }
 
   /* 3-Column Main Tabs Grid (Savory | Sweets | Offers) */
@@ -2383,6 +2394,12 @@ if (document.readyState === "loading") {
   </div>
   <div class="promo-ticker-viewport">
     <div class="promo-ticker-track" id="promoTickerTrack">
+      <div class="promo-ticker-item">
+        <span>✨ مرحباً بكم في <strong>LES DÉLICES HANANE</strong> — إبداع مغربي فاخر للمملحات والمعسلات وسلو بجودة منزلية أصيلة تحت الطلب بالدار البيضاء</span>
+        <span class="promo-ticker-highlight">👑 Pâtisserie de Luxe</span>
+        <span>🎁 ترقبوا قريباً: عروض المناسبات الخاصة ومكافآت الولاء الحصرية لزبائننا الأوفياء (اضغط هنا لركن العروض)</span>
+        <span class="promo-ticker-highlight">📲 للطلب: 10 81 64 17 07</span>
+      </div>
       <div class="promo-ticker-item">
         <span>✨ مرحباً بكم في <strong>LES DÉLICES HANANE</strong> — إبداع مغربي فاخر للمملحات والمعسلات وسلو بجودة منزلية أصيلة تحت الطلب بالدار البيضاء</span>
         <span class="promo-ticker-highlight">👑 Pâtisserie de Luxe</span>
